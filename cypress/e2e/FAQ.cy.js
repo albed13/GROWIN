@@ -13,13 +13,17 @@ describe('Login Growin Travel', () => {
           }
           
         })
+beforeEach(() => {
+  cy.viewport(1280, 720)
+})
 
 it('should login with valid credentials', () => {
-    cy.visit('https://growintravel.com/login');
+    cy.visit('https://cms-growintravel.mijurnal.com');
     //login
+    cy.get('#authArea').click()
     cy.get('#login-form > :nth-child(1) > input', { timeout: 10000 }).type('admin123@gmail.com');
     cy.get('#login-password').type('Admin@123')
-    cy.get('#login-btn').click()
+    cy.get('#login-form > .auth-button').click()
     cy.get('.swal2-confirm').click()
 
     //menu FAQ
